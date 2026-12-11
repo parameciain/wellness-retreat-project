@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Westbridge Launch Plan · Priya Jha</title>
-<meta name="claude:search" content="A one-page, password-protected walkthrough of a marketing account manager skills assessment for a fictional industrial pump client. It holds a campaign strategy, a client email, a coordinator brief with a six-week timeline, and a video slot. Soft green-grey background, bold grotesque headings, yellow highlighter marks and small hand-drawn doodles, in the style of a personal portfolio site.">
+<meta name="claude:search" content="A one-page walkthrough of a marketing account manager skills assessment for a fictional industrial pump client. It holds a campaign strategy, a client email, a coordinator brief with a six-week timeline, and a video slot. Soft green-grey background, bold grotesque headings, yellow highlighter marks and small hand-drawn doodles, in the style of a personal portfolio site.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,33 +20,8 @@ h1,h2,h3{font-family:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;le
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body class="locked">
+<body>
 
-<!-- password gate -->
-<style>
-#gate{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
-#gate .box{max-width:440px;width:100%}
-#gate h1{font-size:clamp(34px,7vw,52px);font-weight:800;margin:14px 0 12px}
-#gate p{color:var(--muted);margin:0 0 20px}
-#gate form{display:flex;gap:10px;flex-wrap:wrap}
-#gate input{flex:1;min-width:180px;padding:13px 16px;border:1.5px solid var(--ink);background:#fff;font:inherit;border-radius:8px}
-#gate button{padding:13px 22px;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:600;border-radius:8px;cursor:pointer}
-#gate .err{color:#9a2b1a;font-size:14px;min-height:20px;margin-top:10px}
-body.locked main,body.locked header.nav{display:none}
-body:not(.locked) #gate{display:none}
-</style>
-<div id="gate">
-  <div class="box">
-    <div class="mono">Private page · Midnight Marketing</div>
-    <h1>This page is <span class="hl">private</span>.</h1>
-    <p>This page is shared only with the Midnight Marketing team. The access phrase is in my submission email.</p>
-    <form id="gform" autocomplete="off">
-      <input id="gpass" type="password" placeholder="Access phrase" aria-label="Access phrase">
-      <button type="submit">Open</button>
-    </form>
-    <div class="err" id="gerr"></div>
-  </div>
-</div>
 
 <header class="nav">
 <style>
@@ -376,33 +351,5 @@ footer{max-width:1080px;margin:auto;padding:40px 24px 70px;border-top:1px solid 
 }
 </style>
 
-<script>
-(function(){
-  var HASH="";
-  var gate=document.getElementById('gate');
-
-  function sha(s){
-    try{
-      var b=new TextEncoder().encode(s);
-      return crypto.subtle.digest('SHA-256',b).then(function(h){
-        return Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
-      });
-    }catch(e){return Promise.resolve(s)}
-  }
-  var OK="3ddb130d6c17049b19ade12ea81a9c329c63faeced58c2a43e5b4cdae2d11b00";
-  document.getElementById('gform').addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=document.getElementById('gpass').value.trim().toLowerCase();
-    sha(v).then(function(h){
-      if(h===OK){
-        document.body.classList.remove('locked');
-        window.scrollTo(0,0);
-      }else{
-        document.getElementById('gerr').textContent="That phrase doesn't match. Please check the submission email.";
-      }
-    });
-  });
-})();
-</script>
 </body>
 </html>
