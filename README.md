@@ -1,3 +1,3 @@
-# Westbridge launch plan
+# The Wellness Retreat Project
 
-Account Manager skills assessment for Midnight Marketing, by Priya Jha. Westbridge Industrial Solutions is a fictional client.
+Business structure and marketing plan for Divya Sutra Group, by Priya Jha.
